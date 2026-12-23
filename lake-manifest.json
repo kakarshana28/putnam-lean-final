@@ -111,7 +111,7 @@
       "configFile": "lakefile.toml"
     }
   ],
-  "name": "putnam-lean",
+  "name": "«putnam-lean»",
   "lakeDir": ".lake",
   "fixedToolchain": true
 }
