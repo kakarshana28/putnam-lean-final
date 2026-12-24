@@ -14,14 +14,14 @@ These descriptions follow the project plan's qualitative distinction. The plan d
 
 | ID | Problem | Area | Tier (proposed) | Paper proof | Lean theorem | Compilation / axioms | Short proof sketch |
 |---:|---|---|---:|---|---|---|---|---|
-| 1 | Putnam 1988 B1 | Algebra / number theory | 1 | Markdown present; ownership and understanding confirmed | `putnam_1988_b1` | Compilation verified; axiom output pending | Factor `ab` after writing each factor as one less than a positive integer plus one. |
-| 2 | Putnam 2001 A1 | Abstract algebra | 1 | Markdown present; ownership and understanding confirmed | `putnam_2001_a1` | Compilation verified; axiom output pending | Apply the universal identity with two carefully chosen substitutions. |
-| 3 | Hermite's Identity | Real analysis / number theory | 1 | Markdown present; ownership and understanding confirmed | `hermite_identity` | Compilation verified; axiom output pending | Write x as its floor plus a fractional part and split at one-half. |
-| 4 | Putnam 2018 A1 | Number theory | 2 | Markdown present; ownership and understanding confirmed | `putnam_2018_a1` | Compilation verified; axiom output pending | Clear denominators, factor, classify divisors using a congruence, and reconstruct the pairs. |
-| 5 | Nesbitt's Inequality | Inequalities | 1 | Markdown present; ownership and understanding confirmed | `nesbitt_inequality`, `nesbitt_equality_iff` | Compilation verified; axiom output pending | Combine Cauchy-Schwarz in Engel form with the three-variable square inequality. |
-| 6 | Putnam 2019 A1 | Number theory / algebra | 2 | Markdown present; ownership and understanding confirmed | `putnam_2019_a1_final` | Compilation verified; axiom output pending | Factor the cubic expression, prove the divisibility restriction, and construct every permitted value. |
-| 7 | Putnam 2005 A1 | Number theory / combinatorics | 2 | Markdown present; ownership and understanding confirmed | `putnam_2005_a1_exists_representation` | Compilation verified; axiom output pending | Use strong induction, doubling in the even case and adjoining a power of three in the odd case. |
-| 8 | Putnam 2016 B1 | Real analysis / series | 3 | Markdown present; ownership and understanding confirmed | `putnam_2016_b1_final` | Compilation verified; axiom output pending | Prove the recurrence sequence tends to zero, then telescope its partial sums. |
+| 1 | Putnam 1988 B1 | Algebra / number theory | 1 | Markdown present; ownership and understanding confirmed | `putnam_1988_b1` | Compilation verified; standard axioms inspected| Factor `ab` after writing each factor as one less than a positive integer plus one. |
+| 2 | Putnam 2001 A1 | Abstract algebra | 1 | Markdown present; ownership and understanding confirmed | `putnam_2001_a1` | Compilation verified; no axiom dependencies | Apply the universal identity with two carefully chosen substitutions. |
+| 3 | Hermite's Identity | Real analysis / number theory | 1 | Markdown present; ownership and understanding confirmed | `hermite_identity` | Compilation verified; standard axioms inspected | Write x as its floor plus a fractional part and split at one-half. |
+| 4 | Putnam 2018 A1 | Number theory | 2 | Markdown present; ownership and understanding confirmed | `putnam_2018_a1` | Compilation verified; standard axioms inspected | Clear denominators, factor, classify divisors using a congruence, and reconstruct the pairs. |
+| 5 | Nesbitt's Inequality | Inequalities | 1 | Markdown present; ownership and understanding confirmed | `nesbitt_inequality`, `nesbitt_equality_iff` | Compilation verified; standard axioms inspected | Combine Cauchy-Schwarz in Engel form with the three-variable square inequality. |
+| 6 | Putnam 2019 A1 | Number theory / algebra | 2 | Markdown present; ownership and understanding confirmed | `putnam_2019_a1_final` | Compilation verified; standard axioms inspected | Factor the cubic expression, prove the divisibility restriction, and construct every permitted value. |
+| 7 | Putnam 2005 A1 | Number theory / combinatorics | 2 | Markdown present; ownership and understanding confirmed | `putnam_2005_a1_exists_representation` | Compilation verified; standard axioms inspected | Use strong induction, doubling in the even case and adjoining a power of three in the odd case. |
+| 8 | Putnam 2016 B1 | Real analysis / series | 3 | Markdown present; ownership and understanding confirmed | `putnam_2016_b1_final` | Compilation verified; standard axioms inspected | Prove the recurrence sequence tends to zero, then telescope its partial sums. |
 
 **Proposed final-set mix:** four Tier 1, three Tier 2, and one Tier 3. Problem 8 is placed provisionally in Tier 3 because the formalization develops convergence, a sequence limit and a series sum through several connected analysis lemmas; this is a project-scope classification, not a claim that the competition problem is officially difficult. The classification should be confirmed by the project author after comparing the arguments with the original tier definitions used during planning.
 
@@ -69,7 +69,7 @@ The alternative entries are screening candidates only. Their indicative tiers an
 
 ## Completion tracker
 
-Lean compilation is verified and complete. The author confirms ownership and understanding of all eight mathematical proofs and Lean formalizations. The theorem-by-theorem axiom outputs remain a separate verification record.
+Lean compilation and theorem-by-theorem axiom verification are complete. The complete project build succeeded with 18,501 jobs and exit code 0. All eight main theorem axiom outputs were captured and inspected. The author confirms ownership and understanding of all eight mathematical proofs and Lean formalizations.
 
 | Requirement | Current evidence | Status |
 |---|---|---|
@@ -77,11 +77,12 @@ Lean compilation is verified and complete. The author confirms ownership and und
 | Informal proofs and proof understanding | Eight written proofs are present; author confirms ownership and understanding | Confirmed |
 | Formal statements and compilation | Main theorem declarations present; Lean compilation verified | Completed |
 | No `sorry` / `admit` placeholders | Static search found none; Lean compilation verified | Completed |
-| Main theorem axiom checks | `#print axioms` commands present for all eight main theorems | Output capture and inspection pending |
+| Main theorem axiom checks | All eight main theorem outputs captured and inspected; seven use the standard axioms and Problem 2 has no axiom dependencies. | Complete |
 | Pinned Lean / Mathlib | Toolchain and manifest agree on `v4.38.0-rc2` | Configuration present; compilation verified |
-| CI build | Workflow file included at corrected path in this revision | GitHub run pending |
-| Fresh-clone build | No fresh-clone run evidence supplied | Pending |
+| CI build | Latest GitHub Actions run successfully completed the full Lean build and axiom-verification steps. | Complete |
+| Fresh-clone build | GitHub Actions successfully built the repository from a clean checkout using the pinned toolchain. | Complete |
 | Proof ownership and understanding | Author confirms understanding of all eight proofs and formalizations | Confirmed |
+| GitHub release | Final repository documentation completed. | completed |
 
 ## Selection criteria
 

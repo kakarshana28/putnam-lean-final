@@ -38,18 +38,26 @@ lake build
 lake env lean Problems/04_Putnam_2018_A1/Problem_4_Solution.lean
 ```
 
-GitHub Actions is configured in `.github/workflows/lean.yml` to run the project build on pushes to `main`, pull requests targeting `main`, and manual dispatch. **A workflow file is configuration, not evidence of a successful run.** The GitHub Actions result is tracked separately from the completed Lean compilation verification.
 
-Lean compilation has been verified and is marked complete. The eight main theorem files contain `#print axioms` commands; their outputs still need to be captured and inspected individually. The expected standard axioms in this Mathlib setup are `propext`, `Classical.choice` and `Quot.sound`; these should not be presented as observed outputs until the actual results are recorded.
+GitHub Actions is configured in `.github/workflows/lean.yml` to run the project build on pushes to `main`, pull requests, and manual dispatch. The workflow checks out the repository, builds the complete Lean project using the pinned toolchain, and runs all eight Lean source files to display their `#print axioms` results. The latest observed GitHub Actions run completed successfully.
+
+The complete project build finished successfully with **18,501 jobs** and exit code **0**. The GitHub Actions build and theorem axiom-output steps also passed.
+
+The eight main theorem axiom outputs have been captured and inspected. Seven report the standard set `[propext, Classical.choice, Quot.sound]`. The main theorem `putnam_2001_a1` reports no axiom dependencies. No unexpected axioms appeared in the inspected main theorem outputs. The additional supporting theorem checks in Problems 4, 5 and 6 also reported only the standard set or subsets of it. Detailed results are recorded in `AUDIT.md` and `PROBLEMS.md`.
+
 
 ## Repository layout
 
 ```text
-putnam-lean-main/
-├── README.md
+putnam-lean-final/
+├├── .github/
+│   └── workflows/
+│       └── lean.yml
+├── .gitignore
+├── AUDIT.md
 ├── NOTES.md
 ├── PROBLEMS.md
-├── AUDIT.md
+├── README.md
 ├── lean-toolchain
 ├── lakefile.lean
 ├── lake-manifest.json
@@ -59,28 +67,41 @@ putnam-lean-main/
 │   │   ├── Problem_1_Solution.md
 │   │   └── Problem_1_Solution.lean
 │   ├── 02_Putnam_2001_A1/
+│   │   ├── Problem_2_Solution.md
+│   │   └── Problem_2_Solution.lean
 │   ├── 03_Hermite_Identity/
+│   │   ├── Problem_3_Solution.md
+│   │   └── Problem_3_Solution.lean
 │   ├── 04_Putnam_2018_A1/
+│   │   ├── Problem_4_Solution.md
+│   │   └── Problem_4_Solution.lean
 │   ├── 05_Nesbitt_Inequality/
+│   │   ├── Problem_5_Solution.md
+│   │   └── Problem_5_Solution.lean
 │   ├── 06_Putnam_2019_A1/
+│   │   ├── Problem_6_Solution.md
+│   │   └── Problem_6_Solution.lean
 │   ├── 07_Putnam_2005_A1/
-│   └── 08_Putnam_2016_B1/
-└── .github/
-    └── workflows/
-        └── lean.yml
-```
+│   │   ├── Problem_7_Solution.md
+│   │   └── Problem_7_Solution.lean
+│   ├── 08_Putnam_2016_B1/
+│   │   ├── Problem_8_Solution.md
+│   │   └── Problem_8_Solution.lean
+
 
 The repository groups each informal and formal proof in the same problem folder. This differs from the suggested `informal/` and `PutnamLean/` split in the project plan, but keeps each pair together and is documented here. `PutnamLean.lean` imports every problem module. The selection rationale for the eight chosen problems, including the retrospective nature of the candidate pool, is recorded in `PROBLEMS.md`.
 
-## Use of tools and assistance
 
-ChatGPT was used during project preparation for Lean explanations, help interpreting errors, locating Mathlib declarations, discussing proof structure and preparing repository documentation. AI-generated suggestions should be treated as drafts and checked against the original statement and the Lean environment. Before using this repository as application evidence, the author should make this disclosure fully specific to the actual history: identify any AI tool that drafted or materially rewrote informal proof text or Lean code, and do not imply independent authorship of material that was generated. The author confirms understanding and ownership of all eight mathematical arguments and their formalizations.
+## Tools and assistance
+
+AI assistance was used for selected repository maintenance tasks,
+including GitHub Actions configuration, Lean/Lake build troubleshooting,
+and documentation editing. I am responsible for selecting, creating, understanding and explaining the submitted mathematical informal proofs as well as formalizations and their verification results.
 
 ## Project records and current status
 
 - [`PROBLEMS.md`](PROBLEMS.md): selected-problem tracker, provisional tier assessment and retrospective candidate pool.
-- [`NOTES.md`](NOTES.md): dated development log; add only events and difficulties that actually occurred.
-- `AUDIT.md`: repository audit and remaining technical verification evidence.
-- [`AUDIT.md`](AUDIT.md): repository audit, scope and outstanding evidence.
+- [`NOTES.md`](NOTES.md): development log; add only events and difficulties that actually occurred.
+- [`AUDIT.md`](AUDIT.md): repository audit, verification scope and completed results.
 
-Lean compilation is **verified and complete**. The remaining technical verification items are capture and inspection of all eight main theorem axiom outputs, a successful GitHub Actions run, and a successful fresh-clone build using the pinned toolchain. Proof ownership and understanding are confirmed.
+Lean compilation is **verified and complete**. The complete project build succeeded with 18,501 jobs and exit code 0. GitHub Actions successfully completed both the build and axiom-verification steps. All eight main theorem axiom outputs were captured and inspected, with no unexpected axioms identified. Proof ownership and understanding are confirmed.

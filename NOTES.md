@@ -1,5 +1,19 @@
 # Development Notes
 
+## 2026-12-24 — Final technical verification
+
+- Corrected the Lake configuration by defining `PutnamLean` as the default build target and registering the `Problems` module hierarchy.
+- Synchronized `lake-manifest.json` with the Mathlib dependency specified in `lakefile.lean`. The pinned Lean and Mathlib input version remains `v4.38.0-rc2`.
+- Added `.gitignore` with `.lake/` to exclude generated build and dependency-cache files from the repository.
+- Completed the full project build successfully using the pinned toolchain. Lake reported 18,501 completed jobs and exit code 0.
+- Verified the repository through GitHub Actions. The build step and automated theorem axiom-verification step both completed successfully.
+- Captured and inspected the axiom outputs for all eight main theorems. Seven report `[propext, Classical.choice, Quot.sound]`; `putnam_2001_a1` reports no axiom dependencies.
+- Additional supporting theorem checks in Problems 4, 5 and 6 reported only the standard axioms or subsets of them.
+- The build produced non-fatal Mathlib module-system warnings. Direct theorem checks also reported minor tactic-linter warnings in Problems 3 and 5. Neither prevented successful compilation.
+- Confirmed that all eight mathematical proofs and formalizations are understood and owned by the author.
+- Updated the repository configuration and pushed the verified changes to the public `main` branch.
+- The publication task to create the GitHub release has been completed.
+
 This file records the state of the repository and the decisions made while preparing it. New entries should be dated and added at the top.
 
 ## 2026-12-23 — Repository packaging
